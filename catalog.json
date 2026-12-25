@@ -1,0 +1,180 @@
+{
+  "name": "chipskills",
+  "version": "0.2.0",
+  "skills": [
+    {
+      "name": "arduino",
+      "description": "Use for Arduino-framework development across AVR, ESP32, and ARM (STM32duino) boards: sketch and library setup, arduino-cli builds, and combining Arduino APIs with direct register-level control for timing-critical work.",
+      "path": "skills/arduino"
+    },
+    {
+      "name": "c-pro",
+      "description": "Use when writing or reviewing C code where memory ownership, pointers, and resource constraints matter: embedded firmware, systems programming, kernel modules, and performance-critical code.",
+      "path": "skills/c-pro"
+    },
+    {
+      "name": "ccs",
+      "description": "Use for TI Code Composer Studio (CCS) development and debugging, especially MSPM0G3507 (ARM Cortex-M0+): project setup, headless builds, DriverLib peripheral code, and build-log analysis.",
+      "path": "skills/ccs"
+    },
+    {
+      "name": "cmake-build",
+      "description": "Use for CMake cross-compilation and embedded builds: toolchain files, STM32/ESP-IDF project structure, linker scripts, diagnosing build and link errors, and clangd/IDE integration.",
+      "path": "skills/cmake-build"
+    },
+    {
+      "name": "edge-ai",
+      "description": "Use for edge AI deployment on microcontrollers and vision boards: model conversion and int8 quantization, TFLite Micro/ONNX, and on-device inference on OpenMV, K230, and ESP32-S3.",
+      "path": "skills/edge-ai"
+    },
+    {
+      "name": "embedded-linux",
+      "description": "Use for embedded Linux system configuration, boot chain (BootROM/U-Boot/kernel/rootfs), BuildRoot/Yocto image building, process and systemd service management, shell debugging, and board bring-up troubleshooting.",
+      "path": "skills/embedded-linux"
+    },
+    {
+      "name": "embedded-systems",
+      "description": "Use for microcontroller firmware and embedded design in general: RTOS, HAL, interrupts, memory-constrained programming, device drivers, and power management across STM32, ESP32, nRF, AVR, and RISC-V.",
+      "path": "skills/embedded-systems"
+    },
+    {
+      "name": "embedded-testing",
+      "description": "Use for embedded testing strategy and implementation: Unity/CMock unit tests, HAL abstraction and mocking, hardware-in-the-loop benches with pytest + serial, static analysis, and CI.",
+      "path": "skills/embedded-testing"
+    },
+    {
+      "name": "esp32s3",
+      "description": "Use for ESP32-S3 firmware with ESP-IDF and FreeRTOS (usually built via PlatformIO): dual-core task design, GPIO/IO MUX, GDMA, low power, security engines, LCD/USB/MCPWM/camera, interrupts, PIE SIMD, and ULP.",
+      "path": "skills/esp32s3"
+    },
+    {
+      "name": "freertos",
+      "description": "Use for FreeRTOS real-time system design and debugging on STM32 and ESP-IDF: task scheduling, queues/semaphores/task notifications, heap management, ISR safety, and stack-overflow diagnosis.",
+      "path": "skills/freertos"
+    },
+    {
+      "name": "iar",
+      "description": "Use for IAR Embedded Workbench development and debugging: project/workspace configuration, ICC compiler and ILINK linker settings, .icf linker files, C-SPY debugging, flash download, and IarBuild command-line builds for ARM/MSP430/8051 targets.",
+      "path": "skills/iar"
+    },
+    {
+      "name": "k230",
+      "description": "Use for Canaan K230 vision-controller development: CanMV MicroPython, camera/display bring-up, kmodel conversion with nncase, KPU/NPU inference, and hybrid traditional-CV + neural-network object recognition pipelines.",
+      "path": "skills/k230"
+    },
+    {
+      "name": "keil",
+      "description": "Use for Keil µVision5 (MDK-ARM) embedded development and debugging, mainly STM32/Cortex-M: command-line builds with UV4.exe, build.log analysis, project configuration checks, and STM32 code review.",
+      "path": "skills/keil"
+    },
+    {
+      "name": "linux-driver",
+      "description": "Use for Linux kernel driver development: character devices, device tree, platform/I2C/SPI subsystems, interrupt handling, concurrency safety, and debugging probe and oops problems.",
+      "path": "skills/linux-driver"
+    },
+    {
+      "name": "openmv",
+      "description": "Use for OpenMV embedded vision development: MicroPython camera scripts, traditional CV (color/shape/texture), FOMO object detection with Edge Impulse, and TFLite Micro model deployment on OpenMV H7 boards.",
+      "path": "skills/openmv"
+    },
+    {
+      "name": "platformio",
+      "description": "Use for PlatformIO + ESP-IDF embedded development in VS Code: platformio.ini and sdkconfig configuration, project structure, build/flash/monitor workflows, and ESP32-family debugging.",
+      "path": "skills/platformio"
+    },
+    {
+      "name": "rt-thread",
+      "description": "Use for RT-Thread RTOS and RT-Thread Studio development: BSPs, Kconfig/package configuration, SCons builds, kernel APIs, device drivers, and STM32/ESP32-S3/ESP-WROOM-32D targets.",
+      "path": "skills/rt-thread"
+    },
+    {
+      "name": "stm32",
+      "description": "Use for STM32 peripheral configuration and application development (e.g. F103C8T6, F407VET6; HAL/LL/CMSIS, CubeMX + DAPLink), including clock tree, GPIO/EXTI, UART, timers, ADC+DMA, SPI/I2C, and HardFault/reset debugging.",
+      "path": "skills/stm32"
+    }
+  ],
+  "presets": {
+    "stm32": {
+      "title": "STM32 / Keil / IAR",
+      "skills": [
+        "stm32",
+        "keil",
+        "iar",
+        "freertos",
+        "c-pro",
+        "embedded-systems",
+        "cmake-build"
+      ]
+    },
+    "esp32": {
+      "title": "ESP32-S3 / PlatformIO",
+      "skills": [
+        "esp32s3",
+        "platformio",
+        "freertos",
+        "c-pro",
+        "edge-ai"
+      ]
+    },
+    "ti": {
+      "title": "TI MSPM0 / CCS",
+      "skills": [
+        "ccs",
+        "stm32",
+        "freertos",
+        "c-pro",
+        "embedded-testing"
+      ]
+    },
+    "vision": {
+      "title": "K230 / OpenMV Vision",
+      "skills": [
+        "k230",
+        "openmv",
+        "edge-ai",
+        "c-pro"
+      ]
+    },
+    "linux": {
+      "title": "Embedded Linux",
+      "skills": [
+        "embedded-linux",
+        "linux-driver",
+        "c-pro",
+        "cmake-build",
+        "embedded-testing"
+      ]
+    },
+    "arduino": {
+      "title": "Arduino",
+      "skills": [
+        "arduino",
+        "c-pro",
+        "embedded-systems"
+      ]
+    },
+    "all": {
+      "title": "All 18 skills",
+      "skills": [
+        "arduino",
+        "c-pro",
+        "ccs",
+        "cmake-build",
+        "edge-ai",
+        "embedded-linux",
+        "embedded-systems",
+        "embedded-testing",
+        "esp32s3",
+        "freertos",
+        "iar",
+        "k230",
+        "keil",
+        "linux-driver",
+        "openmv",
+        "platformio",
+        "rt-thread",
+        "stm32"
+      ]
+    }
+  }
+}

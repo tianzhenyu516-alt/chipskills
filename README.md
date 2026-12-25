@@ -1,60 +1,111 @@
-# AI Agent Skills Toolkit
+# ChipSkills
 
-面向 AI 助手的 17 个可单独安装的技能，覆盖嵌入式开发、代码审查、数据分析与任务流程。每个技能都有独立目录、`SKILL.md`、说明和许可证；按需取用即可。
+**Teach your AI coding agent embedded development — in one click.**
 
-Search keywords: AI agent skills, embedded systems, STM32, ESP32, MSPM0, K230, OpenMV, Python data science, code review.
+[中文说明](README.zh-CN.md)
 
-## 按领域浏览 / Browse by topic
+Your AI agent writes great web code, then hallucinates register names, forgets
+`volatile`, blocks inside an ISR, and configures a timer that could never
+produce your PWM frequency. ChipSkills fixes that: 18 battle-tested skills
+that give Claude Code / Kilo / Codex real embedded know-how — STM32, ESP32-S3,
+TI MSPM0, K230, OpenMV, FreeRTOS, Keil, IAR, CCS, PlatformIO, RT-Thread,
+embedded Linux and more.
 
-### 嵌入式与硬件视觉 / Embedded systems and hardware vision
+## Install (30 seconds)
 
-| Skill | Use it for |
-| --- | --- |
-| [Embedded systems](embedded/embedded-systems/) | General STM32, ESP32, and RTOS engineering workflow |
-| [Arduino firmware](embedded/arduino-firmware/) | Arduino board-aware firmware development |
-| [CCS MSPM0](embedded/ccs-mspm0/) | Code Composer Studio and MSPM0 projects |
-| [ESP32-S3 ESP-IDF](embedded/esp32-s3-esp-idf/) | ESP32-S3 firmware with ESP-IDF |
-| [Hi3861 OpenHarmony](embedded/hi3861-openharmony/) | Hi3861 and OpenHarmony development |
-| [IAR Embedded](embedded/iar-embedded/) | IAR Embedded Workbench projects |
-| [K230 vision](embedded/k230-vision/) | K230 camera, model deployment, and edge vision |
-| [Keil µVision 5 STM32](embedded/keil-uv5-stm32/) | Keil and STM32 firmware projects |
-| [OpenMV vision](embedded/openmv-vision/) | OpenMV camera and machine vision |
-| [PlatformIO ESP-IDF](embedded/platformio-esp-idf/) | PlatformIO and ESP-IDF integration |
-| [RT-Thread](embedded/rt-thread/) | RT-Thread RTOS firmware |
+No dependencies. Python 3.9+ only.
 
-### 代码质量 / Code quality
+**Desktop installer** — pick your chip pack, click Install:
 
-| Skill | Use it for |
-| --- | --- |
-| [Code review](code-quality/code-review/) | Evidence-based review of code changes |
-| [Request code review](code-quality/request-code-review/) | Preparing a clear review request |
-| [Review feedback](code-quality/review-feedback/) | Verifying and addressing reviewer feedback |
+```bash
+python installer.py
+```
 
-### 数据分析 / Data science
+**Or from the terminal:**
 
-| Skill | Use it for |
-| --- | --- |
-| [Jupyter Notebook](data-science/jupyter-notebook/) | Reproducible notebook work |
-| [Python data science](data-science/python-data-science/) | Python data cleaning, analysis, and validation |
+```bash
+python installer.py list                              # see packs & skills
+python installer.py install --preset stm32 --target claude
+python installer.py install --preset esp32 --target codex
+python installer.py install --skills stm32,keil,freertos --dest ~/.claude/skills
+python installer.py uninstall --target claude         # clean removal
+```
 
-### 工作流 / Workflow
+Existing skill folders are **backed up automatically** before replacement, and
+uninstall only removes what ChipSkills installed. Add `--dry-run` to preview.
 
-| Skill | Use it for |
-| --- | --- |
-| [Autopilot workflow](workflow/autopilot-workflow/) | Carrying a scoped software task through implementation and verification |
+Then restart your agent and just describe your board:
 
-## 安装单个技能 / Install one skill
+> "STM32F407, TIM3 CH1 PWM at 20 kHz for a motor driver, HAL, show the CubeMX settings and code."
 
-打开对应目录，先看该技能的 README 和 `SKILL.md`，再把**整个技能目录**复制到 AI 助手的技能目录。若目录中有 `references/`，请一并保留。技能是操作说明，不会自动安装硬件 SDK 或提供外部服务。
+## Skill packs
 
-使用硬件类技能时，请先说明**芯片完整型号、开发板/模组型号与版本**，并提供数据手册、原理图或引脚表的链接或本地路径，再要求具体引脚分配。
+| Pack | For | Includes |
+|---|---|---|
+| `stm32` | STM32 + Keil/IAR | stm32, keil, iar, freertos, c-pro, embedded-systems, cmake-build |
+| `esp32` | ESP32-S3 + PlatformIO | esp32s3, platformio, freertos, c-pro, edge-ai |
+| `ti` | TI MSPM0 + CCS | ccs, stm32, freertos, c-pro, embedded-testing |
+| `vision` | K230 / OpenMV | k230, openmv, edge-ai, c-pro |
+| `linux` | Embedded Linux | embedded-linux, linux-driver, c-pro, cmake-build, embedded-testing |
+| `arduino` | Arduino | arduino, c-pro, embedded-systems |
+| `all` | Everything | all 18 skills |
 
-## 在 GitHub 查找 / Find a skill
+## All 18 skills
 
-上面的链接是“领域 → 技能”的两级目录。GitHub Code Search 能搜索文件名、内容和路径。例如，输入 `repo:tianzhenyu516-alt/ai-agent-skills-toolkit path:embedded/k230-vision` 可以定位 K230 技能；也可以在本仓库搜索 `OpenMV`。刚发布的文件可能需要等待搜索索引更新。
+| Skill | What it knows |
+|---|---|
+| `arduino` | Use for Arduino-framework development across AVR, ESP32, and ARM (STM32duino) boards: sketch and library setup, arduino-cli builds, and combining Arduino APIs with direct register-level control for timing-critical work. |
+| `c-pro` | Use when writing or reviewing C code where memory ownership, pointers, and resource constraints matter: embedded firmware, systems programming, kernel modules, and performance-critical code. |
+| `ccs` | Use for TI Code Composer Studio (CCS) development and debugging, especially MSPM0G3507 (ARM Cortex-M0+): project setup, headless builds, DriverLib peripheral code, and build-log analysis. |
+| `cmake-build` | Use for CMake cross-compilation and embedded builds: toolchain files, STM32/ESP-IDF project structure, linker scripts, diagnosing build and link errors, and clangd/IDE integration. |
+| `edge-ai` | Use for edge AI deployment on microcontrollers and vision boards: model conversion and int8 quantization, TFLite Micro/ONNX, and on-device inference on OpenMV, K230, and ESP32-S3. |
+| `embedded-linux` | Use for embedded Linux system configuration, boot chain (BootROM/U-Boot/kernel/rootfs), BuildRoot/Yocto image building, process and systemd service management, shell debugging, and board bring-up troubleshooting. |
+| `embedded-systems` | Use for microcontroller firmware and embedded design in general: RTOS, HAL, interrupts, memory-constrained programming, device drivers, and power management across STM32, ESP32, nRF, AVR, and RISC-V. |
+| `embedded-testing` | Use for embedded testing strategy and implementation: Unity/CMock unit tests, HAL abstraction and mocking, hardware-in-the-loop benches with pytest + serial, static analysis, and CI. |
+| `esp32s3` | Use for ESP32-S3 firmware with ESP-IDF and FreeRTOS (usually built via PlatformIO): dual-core task design, GPIO/IO MUX, GDMA, low power, security engines, LCD/USB/MCPWM/camera, interrupts, PIE SIMD, and ULP. |
+| `freertos` | Use for FreeRTOS real-time system design and debugging on STM32 and ESP-IDF: task scheduling, queues/semaphores/task notifications, heap management, ISR safety, and stack-overflow diagnosis. |
+| `iar` | Use for IAR Embedded Workbench development and debugging: project/workspace configuration, ICC compiler and ILINK linker settings, .icf linker files, C-SPY debugging, flash download, and IarBuild command-line builds for ARM/MSP430/8051 targets. |
+| `k230` | Use for Canaan K230 vision-controller development: CanMV MicroPython, camera/display bring-up, kmodel conversion with nncase, KPU/NPU inference, and hybrid traditional-CV + neural-network object recognition pipelines. |
+| `keil` | Use for Keil µVision5 (MDK-ARM) embedded development and debugging, mainly STM32/Cortex-M: command-line builds with UV4.exe, build.log analysis, project configuration checks, and STM32 code review. |
+| `linux-driver` | Use for Linux kernel driver development: character devices, device tree, platform/I2C/SPI subsystems, interrupt handling, concurrency safety, and debugging probe and oops problems. |
+| `openmv` | Use for OpenMV embedded vision development: MicroPython camera scripts, traditional CV (color/shape/texture), FOMO object detection with Edge Impulse, and TFLite Micro model deployment on OpenMV H7 boards. |
+| `platformio` | Use for PlatformIO + ESP-IDF embedded development in VS Code: platformio.ini and sdkconfig configuration, project structure, build/flash/monitor workflows, and ESP32-family debugging. |
+| `rt-thread` | Use for RT-Thread RTOS and RT-Thread Studio development: BSPs, Kconfig/package configuration, SCons builds, kernel APIs, device drivers, and STM32/ESP32-S3/ESP-WROOM-32D targets. |
+| `stm32` | Use for STM32 peripheral configuration and application development (e.g. F103C8T6, F407VET6; HAL/LL/CMSIS, CubeMX + DAPLink), including clock tree, GPIO/EXTI, UART, timers, ADC+DMA, SPI/I2C, and HardFault/reset debugging. |
 
-K230 和 OpenMV 技能针对的是**硬件视觉**。
+> Every skill ships in English (`SKILL.md`) with the Chinese original alongside
+> (`SKILL.zh-CN.md`) — install once, read in whichever language you prefer.
 
-## 来源与许可 / Provenance and licenses
+## Why not just paste a prompt?
 
-这 17 个技能从原先公开的独立仓库汇总而来。每个目录保留自己的 README 和 `LICENSE`；具体许可范围、参考来源以该目录文件为准。第三方产品名称仅用于说明兼容的工具或硬件。本库不包含 API 密钥和个人配置文件。
+Because embedded mistakes are silent: wrong clock tree, DMA buffer in the wrong
+memory region, priority inversion that only shows up on the bench. These skills
+encode checklists and constraints an agent applies *every* time — peripheral
+configuration order, ISR rules, RTOS stack sizing, toolchain quirks — not a
+one-off prompt you have to remember.
+
+## Also in this repo
+
+This repository grew out of the earlier *AI Agent Skills Toolkit* layout, kept
+for existing links: [`embedded/`](embedded/) (including Hi3861/OpenHarmony),
+[`code-quality/`](code-quality/), [`data-science/`](data-science/) and
+[`workflow/`](workflow/). New work lands in [`skills/`](skills/) above.
+
+## Roadmap
+
+- [x] English translation of all skill bodies (Chinese originals kept alongside)
+- [ ] More chips: RP2040, GD32, CH32, nRF52, Zephyr
+- [ ] Project templates per pack (CubeMX / ESP-IDF / PlatformIO starters)
+- [ ] One-file Windows/macOS installer builds (no Python needed)
+- [ ] MCP companions: serial monitor, build/flash runners
+
+## Contributing
+
+New chip, toolchain, or a hard-won debugging checklist? Add a folder under
+`skills/` with a `SKILL.md` (YAML frontmatter: `name`, `description`), register
+it in `catalog.json`, and open a PR. Run `python -m unittest discover -s tests`
+before submitting.
+
+## License
+
+MIT © tian
